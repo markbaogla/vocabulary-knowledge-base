@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKmwmDlBIZGb/0ZxkR3czvE1PL1S5Gv87KuGyEJnrxY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Vocabulary Knowledge Base</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#172338;--muted:#627188;--line:#e0e5ee;--soft:#f5f7fb;
+  --blue:#355cd5;--blue-dark:#244ac0;--lavender:#edf2ff;--teal:#137766;
+  --radius:15px;--shadow:0 2px 5px #18305905,0 1px 2px #18305904;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,h4,p,ul,ol{margin:0}
+body{background:var(--soft);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #91adff;outline-offset:2px}
+button:not(:disabled):hover{color:var(--blue-dark);background:#f2f5fc}
+a{color:var(--blue);text-underline-offset:4px}
+b,strong,h3,h4{font-weight:650}
+.icon{display:inline-block;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.frame{width:min(1180px,calc(100% - 96px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.actions,.overview,.stats,.switch,.tools,.line,.nav,.title,.phonetic,.row,.controls,.pager,.switch button,.meta{display:flex;align-items:center}
+.bar,.overview,.line,.pager{justify-content:space-between;gap:12px}
+.bar{min-height:92px;padding:16px 0}
+.brand{gap:15px}
+.logo{width:46px;height:46px;flex:none}
+h1{font-size:23px;line-height:1.3;letter-spacing:-.72px;font-weight:680}
+.brand p{font-size:14px;color:var(--muted);margin-top:3px;letter-spacing:.2px}
+.actions{gap:12px}
+.btn,.input,.picker{position:relative;background:#fff;border:1px solid #d9dfeb;border-radius:9px;font-size:14px;min-height:41px;box-shadow:0 1px 2px #1a315006}
+.btn{padding:0 15px;color:#304058;white-space:nowrap}
+.btn.primary,.btn.primary:hover{background:var(--blue);color:white;border-color:transparent;box-shadow:0 2px 3px #2c4fb21c}
+.btn.primary:not(:disabled):hover{background:var(--blue-dark)}
+.actions .primary{padding:0 20px}
+.small{width:15px;height:15px}
+.menu{position:relative}
+.pop{position:absolute;top:calc(100% + 8px);right:0;width:228px;padding:6px;background:white;border:1px solid var(--line);box-shadow:0 10px 28px #1423471c;border-radius:12px;z-index:5}
+.pop button{justify-content:start;font-size:14px;gap:10px;width:100%;padding:10px 12px;border-radius:7px;font-weight:500}
+.pop hr{border:0;border-top:1px solid var(--line);margin:5px}
+.pop .icon{color:var(--muted)}
+.overview{min-height:85px;padding:18px 0}
+.stats{font-size:14px;color:#52627a;gap:18px;flex-wrap:wrap}
+.stats span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.stats .icon{margin-right:3px;color:#6b7e97}
+.stats b{color:var(--ink);font-size:15px}
+.stats i{width:1px;height:16px;background:#d6dce7}
+.switch{padding:4px;border-radius:11px;background:#e8ecf4;gap:3px}
+.switch button{font-size:14px;color:#5b6980;min-height:34px;border-radius:8px;padding:0 16px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1538751f;color:var(--blue-dark)}
+.switch .icon{width:17px;height:17px}
+.layout{display:grid;grid-template-columns:clamp(310px,29%,352px) minmax(0,1fr);align-items:start;gap:24px;padding-bottom:64px}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+aside{position:sticky;top:18px;display:flex;flex-direction:column;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
+.find{padding:19px;display:grid;grid-template-columns:1fr;gap:13px}
+.input{display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--muted);min-height:45px}
+.input:focus-within{outline:3px solid #e5ebff;border-color:#8eaaf7}
+.input .icon{width:20px;height:20px}
+input[type=search]{width:100%;min-width:0;background:none;outline:none;border:0;line-height:1.5;padding:8px 0;color:var(--ink);appearance:none;font-size:15px}
+input::placeholder{color:#7a879b}
+kbd{font:13px/20px var(--sans);padding:0 6px;background:var(--soft);border-radius:5px;border:1px solid var(--line)}
+.tools{gap:10px}
+.tools .btn,.tools .picker{flex:auto;min-height:38px;font-size:13.5px;color:#41526a;font-weight:500}
+.tools .btn{padding:0 12px}
+.tools .picker{min-width:0}
+.picker{display:flex;align-items:center;min-width:0}
+.picker .icon{position:absolute;left:11px;pointer-events:none;width:16px}
+.picker .down{left:auto;right:9px;width:15px}
+select{background:none;border:0;border-radius:inherit;min-height:inherit;width:100%;appearance:none;padding:0 30px 0 35px;text-overflow:ellipsis}
+#filterToggle[aria-expanded=true],#filterToggle.filtered{background:var(--lavender);border-color:#c9d7ff;color:var(--blue)}
+.filters{border-top:1px solid var(--line);padding:14px 19px;overflow:auto;min-height:145px}
+.fields{display:grid;gap:11px}
+label{display:block;min-width:0;font-size:13px;font-weight:550;color:#546278}
+.fields select,.fields input,.controls select{display:block;appearance:auto;min-height:38px;padding:6px 8px;font-size:14px;font-weight:400;color:var(--ink);margin-top:4px;background:white;border:1px solid var(--line);border-radius:7px;width:100%;min-width:0}
+.filters .line{margin-top:14px}
+.filters .btn{min-height:34px;font-size:13px}
+.link{color:var(--blue);font-size:14px;padding:3px 5px;border-radius:4px}
+.summary{border-top:1px solid var(--line);padding:8px 18px;font-size:13px;color:var(--muted)}
+#wordList{min-height:0;border-top:1px solid var(--line);overflow:auto;border-radius:0 0 14px 14px;overscroll-behavior:contain}
+.word{display:flex;align-items:center;justify-content:start;width:100%;gap:14px;text-align:left;padding:21px 18px 22px 21px;font-weight:400}
+.word+.word{border-top:1px solid #e9edf3}
+.word[aria-current=true],.word[aria-current=true]:hover{box-shadow:inset 4px 0 var(--blue);color:var(--blue-dark);background:#eef3ff}
+.word .id{font:13px/1.7 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#76859a;align-self:start;padding-top:2px;letter-spacing:-.4px}
+.word[aria-current=true] .id,.word[aria-current=true] .icon{color:var(--blue)}
+.word .icon{color:#95a2b6;width:16px}
+.word:focus-visible{outline-offset:-4px}
+.word .preview{display:block;flex:1;min-width:0}
+.word b{font-size:18px;letter-spacing:-.35px}
+.word em{font-size:14px;color:var(--muted);margin-left:10px;font-family:var(--serif)}
+.word .gloss,.word .label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word .gloss{color:var(--muted);font-size:13.5px;margin-top:5px}
+.empty{padding:65px 26px;text-align:center}
+.empty h2{font-size:21px;margin-bottom:10px}
+.empty p{color:var(--muted);margin-bottom:22px}
+.reader{padding:28px 36px 32px;line-height:1.6;overflow-wrap:anywhere;min-width:0}
+.reader:focus{outline:none}
+.entry-head{border-bottom:1px solid var(--line);padding-bottom:22px}
+.title{gap:14px;flex-wrap:wrap;flex:1;min-width:0}
+.title h2,.prompt{font-family:var(--serif);font-weight:600;font-size:46px;letter-spacing:-1.45px;line-height:1.15;color:#14233b}
+.pos{background:#eff1fd;color:#485abe;padding:3px 10px;border-radius:6px;font-size:13px;font-weight:550}
+.nav{gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.square{border:1px solid var(--line);border-radius:8px;width:32px;height:32px;color:#42536c}
+.phonetic{gap:8px;color:#54647b;margin:8px 0 13px;font-size:17px}
+.uk{font:bold 11px/18px var(--sans);letter-spacing:.3px;padding:0 4px;border-radius:4px;color:#536781;background:#eff2f7}
+.definitions{display:flex;flex-wrap:wrap;font-size:18px;line-height:1.75;letter-spacing:.3px}
+.section{margin-top:23px;scroll-margin-top:20px}
+.section h3,.box h3{display:flex;align-items:center;gap:9px;font-size:16px;letter-spacing:-.2px;line-height:1.4;margin-bottom:10px}
+.section h3 .icon,.box h3 .icon{color:var(--blue);width:19px;height:19px;stroke-width:1.9}
+.pair+.pair{margin-top:15px}
+.pair p:first-child{font-size:16px;color:#24334a}
+.pair p+p,.translation{color:#606e84;font-size:14px;margin-top:3px}
+.highlight{color:var(--blue-dark);font-weight:600}
+.box{border-radius:11px;margin-top:22px;background:#eff8f6;border:1px solid #d6ede7;padding:18px 20px;scroll-margin-top:20px}
+.box h3,.box h3 .icon,.box .highlight{color:var(--teal)}
+.box .line{gap:6px 15px;flex-wrap:wrap;align-items:start;margin-bottom:9px}
+.box .line h3{margin:0}
+.box .topic{font-size:12.5px;color:#437c75}
+.box .pair{margin-top:11px}
+.box>p{color:#3a5f5a;font-size:14.5px}
+.chips,.synonyms,.jump{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#f3f5fa;color:#384c69;border-radius:6px;padding:5px 10px;font-size:14px}
+.synonyms{gap:8px 0}
+.synonyms span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:7px;font-size:13.5px;color:var(--muted)}
+.synonyms>span+span:before{content:"";height:13px;width:1px;background:#d7deeb;margin:0 7px 0 14px;align-self:center}
+.synonyms b{font-weight:550;color:#2b4269;font-size:15px}
+.equivalents{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.equivalents>div{min-width:0}
+.term{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.term b{color:#243a60;font-size:16px}
+.ipa{font-size:14px;color:var(--muted);font-weight:400}
+.meta{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;color:var(--muted);font-size:13px;gap:8px 18px;flex-wrap:wrap}
+.jump{margin-top:19px;gap:7px 17px;font-size:14px}
+.detail{line-height:1.75}
+.detail .section+.section,.unit+.unit{border-top:1px solid var(--line);padding-top:21px}
+.detail h3{font-size:18px;margin-bottom:15px}
+.detail h4{font-size:15px;color:#324560;margin:16px 0 5px}
+.detail ul{padding-left:22px}
+.detail li+li{margin-top:4px}
+.unit{margin-top:20px}
+.unit .term b{font-size:18px}
+.unit .pair,.detail .chips{margin:8px 0 0}
+.note{font-size:14px;margin-top:6px;color:#40516b}
+.note b{margin-right:10px;color:#223450}
+.related{display:flex;gap:5px 18px;flex-wrap:wrap}
+.related button{padding:0;gap:4px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;border:1px solid var(--line);border-radius:8px;font-size:14px;margin:12px 0;overflow:hidden}
+th,td{text-align:left;padding:7px 12px;vertical-align:top}
+th{background:var(--soft);color:#4d5d74;font-size:13px}
+td{border-top:1px solid var(--line)}
+.dialogtop{margin-bottom:16px}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(560px,94%);padding:25px;box-shadow:0 15px 90px #1028542b;overscroll-behavior:contain}
+dialog::backdrop{background:#11214163}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:21px;letter-spacing:-.4px}
+.controls{gap:12px;align-items:flex-end}
+.controls label{flex:1}
+#shuffle{min-height:38px;padding:0 11px}
+#shuffle[aria-pressed=true]{color:var(--blue);background:var(--lavender);border-color:#c8d6fa}
+.flash{text-align:center;padding:22px 16px;border:1px solid #dfe6f4;border-radius:13px;margin:18px 0;background:linear-gradient(#f4f7ff,#fff);overflow-wrap:anywhere}
+.flash .progress{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.face{min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prompt{font-size:39px;letter-spacing:-.5px}
+.prompt[lang=zh-Hans]{font:550 21px/1.7 var(--sans)}
+.answer{padding-top:18px;border-top:1px solid var(--line)}
+.answer>p:first-child{font-size:19px;font-weight:550}
+.answer .pair{margin-top:13px}
+.pager .btn{padding:0 12px}
+.pager .primary{min-width:140px}
+@media(min-width:801px){
+  #filters:not([hidden])+#summary+#wordList{min-height:min(20vh,190px)}
+}
+@media(max-width:1100px){
+  .frame{width:calc(100% - 48px)}
+  .layout{gap:18px}
+  .reader{padding:24px 26px}
+  .stats{gap:12px}
+  .switch button{padding:0 12px}
+  .find{padding:16px}
+  .word{padding:18px 14px 18px 17px;gap:10px}
+}
+@media(max-width:950px){
+  .equivalents{grid-template-columns:1fr}
+  .synonyms{gap:7px 16px}
+  .synonyms>span+span:before{display:none}
+  .stats .icon{display:none}
+  .frame{width:calc(100% - 36px)}
+  .layout{grid-template-columns:283px minmax(0,1fr);gap:15px}
+  .title h2{font-size:39px}
+  .tools{gap:6px}
+  .nav{gap:6px}
+  .reader{padding:22px}
+  .tools .btn{padding:0 10px}
+}
+@media(max-width:800px){
+  .layout{display:block}
+  .frame{width:calc(100% - 40px)}
+  .bar{min-height:76px}
+  .overview{min-height:68px;padding:13px 0}
+  .stats{font-size:13px;gap:9px}
+  .stats b{font-size:14px}
+  .switch button{font-size:13px;min-height:31px;padding:0 9px;gap:5px}
+  aside{position:static;max-height:none;margin-bottom:14px}
+  .find{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px;gap:9px}
+  .input{min-height:40px}
+  input[type=search]{font-size:16px}
+  kbd{display:none}
+  #wordList{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:thin}
+  .word,.word+.word{width:auto;flex:none;border-top:0;gap:0;padding:10px 16px;white-space:nowrap}
+  .word[aria-current=true],.word[aria-current=true]:hover{box-shadow:inset 0 -3px var(--blue)}
+  .word .gloss,.word .id,.word em,.word .icon{display:none}
+  .word b{font-size:15px;letter-spacing:0}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo{width:39px;height:39px}
+  .brand,.actions{gap:10px}
+  h1{font-size:20px}
+  .brand p{font-size:13px}
+  .actions .btn,.actions .primary{padding:0 12px}
+  .equivalents{grid-template-columns:1fr 1fr}
+  .title h2{font-size:42px}
+}
+@media(max-width:670px){
+  .frame{width:calc(100% - 28px)}
+  .bar{padding:14px 0;min-height:70px;gap:6px}
+  .actions .btn span,.actions .small,.tools .btn span,.tools .small,.tools .picker .down{display:none}
+  .actions{gap:7px}
+  .actions .btn,.actions .primary,.tools .btn,.tools .picker{padding:0;width:38px;min-height:38px;flex:none}
+  .tools .picker select{padding:0;color:transparent;position:absolute;inset:0;width:100%}
+  .tools .picker option{color:var(--ink)}
+  .tools .picker .icon{left:10px}
+  .tools .btn .icon{width:17px}
+  .overview{flex-direction:column;gap:13px;padding:14px 0}
+  .stats{width:100%;justify-content:space-evenly;gap:5px}
+  .switch{width:100%}
+  .switch button{flex:1;white-space:nowrap;font-size:14px;min-height:33px}
+  .switch .icon{margin-right:3px}
+  .equivalents{grid-template-columns:1fr}
+  .brand{gap:8px}
+  .logo{width:34px;height:34px}
+  h1{font-size:clamp(16px,4.5vw,20px);letter-spacing:-.5px}
+  .brand p{font-size:12px;margin-top:1px}
+  .input{padding:0 9px;gap:7px}
+  .input .icon{width:17px}
+  .word,.word+.word{padding:10px 12px}
+  .reader{padding:18px 19px 22px}
+  .entry-head{padding-bottom:15px}
+  .title h2{font-size:36px;letter-spacing:-.9px}
+  .title{gap:6px 9px}
+  .pos{font-size:12px;padding:2px 7px}
+  .nav span{display:none}
+  th,td{padding:7px 5px;font-size:13px}
+  th:first-child:nth-last-child(3){width:21%}
+  .title{flex-wrap:wrap}
+  .chip{max-width:100%}
+  .phonetic{font-size:16px;margin:8px 0}
+  .definitions{font-size:16px}
+  .box{padding:15px}
+  .section,.box{margin-top:18px}
+  .pair p:first-child{font-size:15.5px}
+  .chip{font-size:13px;padding:4px 8px}
+  .synonyms{gap:7px 16px}
+  .synonyms>span+span:before{display:none}
+  .jump{gap:5px 12px}
+  dialog{padding:16px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #shuffle{grid-column:1/-1}
+  .pager .btn{padding:0 9px}
+  .pager .btn span{display:none}
+  .prompt{font-size:32px}
+}
+@media(max-width:410px){
+  .stats{font-size:12px;gap:3px}
+  .stats b{font-size:13px}
+  .stats span{gap:3px}
+  .find{padding:9px}
+  .actions .btn{width:34px;min-height:36px}
+  .reader{padding:16px}
+  .tools .btn{padding:0}
+  .logo{width:30px}
+  .title h2{font-size:33px}
+  .controls select{font-size:13px}
+}
+@media(max-width:365px){
+  .frame{width:calc(100% - 20px)}
+  .logo{display:none}
+  .stats{font-size:11.5px}
+  .switch button{padding:0 4px}
+  .nav{gap:4px}
+  .title{gap:4px}
+  .title h2{font-size:31px}
+  .square{width:29px}
+  .title .pos{font-size:11px;padding:2px 5px}
+}
+#paper{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:white;color:#000}
+  .bar{min-height:0;padding:0 0 8px}
+  .frame{width:100%}
+  #reading:has(+ #paper:not(:empty)){display:none}
+  #paper:not(:empty){display:block}
+  .actions,.overview,aside,.nav,.jump,.meta button,dialog,#backup{display:none!important}
+  .layout{display:block;padding:0}
+  .reader{box-shadow:none;border:0;padding:15px 0;break-before:page}
+  .reader:first-child{break-before:auto}
+  .pair,table,.term,.note,.entry-head,.equivalents>div,.box{break-inside:avoid}
+  h3,h4,.term{break-after:avoid}
+  .logo{display:block;width:30px}
+  h1{font-size:18px}
+  .brand p{font-size:12px}
+  .title h2{font-size:34px}
+  .section,.box{margin-top:14px}
+  .equivalents{grid-template-columns:1fr 1fr}
+  .reader,.detail{font-size:10pt;line-height:1.44}
+  .detail .unit+.unit,.detail .section+.section{padding-top:11px}
+  .unit,.detail h4,.pair+.pair,.meta{margin-top:10px}
+  .detail .note,.detail .translation,.detail .pair p+p,.detail .box>p,.detail .chip,.detail td{font-size:10pt}
+  .detail .pair p:first-child{font-size:11pt}
+  .detail .box{padding:12px 15px}
+  .detail table{margin:7px 0}
+  .detail .meta{padding-top:9px;break-before:avoid}
+  #grammar .unit,#english .pair,#synonyms .unit{break-inside:avoid}
+  .detail .unit:has(.term){break-inside:avoid}
+  .entry-head{padding-bottom:12px}
+  .detail h3{margin-bottom:8px}
+  .detail .note{margin-top:4px}
+  .related button{color:inherit}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="cards" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="13" rx="2"/><path d="M6 5h13a3 3 0 0 1 3 3v9M9 2h9M7 13h8m-8 4h5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+ <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16m4-16v16m3-15 5-1 3 15-5 1z"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v17h18M6.5 14l5-5 3.5 3.5L21 6.5M16 6h5v5"/></symbol>
+ <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m0-3H6v7h12zM17 11h1"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+ <symbol id="sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="shuffleIcon" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="quote" viewBox="0 0 24 24"><path d="M10 6Q3 6 3 14v4h7v-7H6q0-3 4-3zm11 0q-7 0-7 8v4h7v-7h-4q0-3 4-3z" stroke-width="1.4" fill="currentColor"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5.5-2L12 4.5a5.3 5.3 0 0 1 7.5 7.5L17 14.5M14.5 17 12 19.5A5.3 5.3 0 0 1 4.5 12L7 9.5"/></symbol>
+ <symbol id="syn" viewBox="0 0 24 24"><path d="M3 8h18l-4-4m4 12H3l4 4"/></symbol>
+ <symbol id="languages" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0q-1 7-9 12M5 9q1 3 5 6m2 6 5-12 5 12m-8-4h6"/></symbol>
+</svg>
+<header>
+ <div class="bar frame">
+  <div class="brand">
+   <svg class="logo" aria-hidden="true" viewBox="0 0 48 48">
+    <path fill="#95aeff" d="M1 11h6l16 28v4C16 38 9 37 1 37zM47 11h-6L25 39v4c7-5 14-6 22-6z"/>
+    <path fill="#3059d5" d="M5 6c7 0 13 3 18 7v27c-5-4-11-6-18-7z"/>
+    <path fill="#5377f1" d="M43 6c-7 0-13 3-18 7v27c5-4 11-6 18-7z"/>
+    <path fill="#2447ba" d="m25 39 11-13 7-2v9q-11 1-18 7z" opacity=".32"/>
+   </svg>
+   <div><h1>Vocabulary Knowledge Base</h1><p>English · Chinese · French</p></div>
+  </div>
+  <div class="actions">
+   <div class="menu">
+    <button class="btn" id="exportToggle" aria-label="Export and print" aria-expanded="false" aria-controls="backup"><svg class="icon"><use href="#export"/></svg><span>Export</span><svg class="icon small"><use href="#down"/></svg></button>
+    <div class="pop" id="backup" hidden>
+     <button id="json"><svg class="icon"><use href="#export"/></svg>Export all as JSON</button>
+     <button id="csv"><svg class="icon"><use href="#export"/></svg>Export all as CSV</button>
+     <hr>
+     <button id="printCurrent"><svg class="icon"><use href="#print"/></svg>Print this entry</button>
+     <button id="printSet"><svg class="icon"><use href="#print"/></svg>Print results</button>
+    </div>
+   </div>
+   <button id="review" class="btn primary" aria-label="Review vocabulary"><svg class="icon"><use href="#cards"/></svg><span>Review</span></button>
+  </div>
+ </div>
+</header>
+<main class="frame">
+ <div class="overview">
+  <div class="stats">
+   <span><svg class="icon"><use href="#library"/></svg><b id="total">–</b><span id="unit">entries</span></span>
+   <i></i><span><svg class="icon"><use href="#chart"/></svg><b id="financial">–</b>financial</span>
+   <i></i><span><svg class="icon"><use href="#calendar"/></svg>Updated <time id="updated">–</time></span>
+  </div>
+  <div class="switch" role="group" aria-label="Display mode">
+   <button id="quick" aria-pressed="true"><svg class="icon"><use href="#list"/></svg>Quick View</button>
+   <button id="detailed" aria-pressed="false"><svg class="icon"><use href="#book"/></svg>Detailed View</button>
+  </div>
+ </div>
+ <div class="layout">
+  <aside class="panel" id="sidebar" aria-label="Vocabulary browser">
+    <div class="find">
+     <div class="input"><svg class="icon"><use href="#search"/></svg><input id="query" autocomplete="off" type="search" aria-label="Search in English, Chinese or French" placeholder="Search vocabulary…" aria-keyshortcuts="/"><kbd>/</kbd></div>
+     <div class="tools">
+      <button class="btn" id="filterToggle" aria-expanded="false" aria-controls="filters" aria-label="Filters"><svg class="icon"><use href="#filter"/></svg><span>Filters</span><svg class="icon small"><use href="#down"/></svg></button>
+      <div class="picker"><svg class="icon"><use href="#sort"/></svg>
+       <select id="order" aria-label="Sort entries">
+        <option value="id">Entry order</option><option value="az">A–Z</option><option value="new">Newest first</option><option value="old">Oldest first</option>
+       </select>
+       <svg class="icon down"><use href="#down"/></svg>
+      </div>
+     </div>
+    </div>
+    <div class="filters" id="filters" hidden>
+     <div class="fields">
+      <label>Category<select id="category"><option value="">All vocabulary</option><option value="general">General English</option><option value="business">Business English</option><option value="financial">Financial English</option></select></label>
+      <label>Financial topic<select id="domain"><option value="">All topics</option></select></label>
+      <label>Tag<select id="tag"><option value="">All tags</option></select></label>
+      <label>Date added<input id="date" type="date"></label>
+     </div>
+     <div class="line"><button class="link" id="reset">Reset filters</button><button class="btn primary" id="done">Done</button></div>
+    </div>
+    <div class="line summary" id="summary" hidden><span id="count" role="status"></span><button class="link" id="clear">Clear all</button></div>
+    <nav id="wordList" aria-label="Word list"></nav>
+  </aside>
+  <div id="reading">
+   <article id="entry" class="panel reader" aria-labelledby="word" tabindex="-1"></article>
+   <div id="empty" class="empty panel" hidden><h2>No matching entries</h2><p>Try another spelling or clear the filters.</p><button class="btn" id="clearEmpty">Clear search and filters</button></div>
+  </div>
+  <div id="paper"></div>
+ </div>
+ <noscript>Enable JavaScript in your browser to use this offline vocabulary file.</noscript>
+</main>
+<dialog id="deck" aria-labelledby="deckTitle">
+ <div class="line dialogtop"><h2 id="deckTitle">Review vocabulary</h2><button class="square" id="close" aria-label="Close review"><svg class="icon"><use href="#x"/></svg></button></div>
+ <div class="controls">
+  <label>Review<select id="scope"><option value="all">All vocabulary</option><option value="filtered">Filtered results</option></select></label>
+  <label>Direction<select id="direction"><option value="en">English → 中文</option><option value="fr">French → 中文</option><option value="zh">中文 → English</option></select></label>
+  <button id="shuffle" class="btn" aria-pressed="false"><svg class="icon"><use href="#shuffleIcon"/></svg>Shuffle</button>
+ </div>
+ <div class="flash" aria-live="polite">
+  <div class="progress" id="progress"></div>
+  <div class="face" id="face"></div>
+  <div id="answer" class="answer" hidden></div>
+ </div>
+ <div class="pager">
+  <button class="btn" id="previousCard" aria-label="Previous card"><svg class="icon"><use href="#prev"/></svg><span>Previous</span></button>
+  <button class="btn primary" id="reveal" aria-controls="answer">Reveal answer</button>
+  <button class="btn" id="nextCard" aria-label="Next card"><span>Next</span><svg class="icon"><use href="#next"/></svg></button>
+ </div>
+</dialog>
+
+<!-- VOCABULARY DATA START · JSON only. Serialize every less-than sign as \u003c. -->
+<script type="application/json" id="vocabulary-data">
+{
+  "schemaVersion": "1.0",
+  "entries": [
+    {
+      "id": "001",
+      "headword": "amenable",
+      "normalized": "amenable",
+      "ipa": "/əˈmiː.nə.bəl/",
+      "pos": "adjective",
+      "definitions": [
+        "愿意接受的",
+        "乐于配合的",
+        "适合某种处理方式的"
+      ],
+      "additional": [
+        "在法律语境中，amenable to a court’s jurisdiction 指受某法院管辖。"
+      ],
+      "register": "较正式。形容人时语气委婉，常用于探询对方的意愿。形容事物时多见于学术或技术写作。",
+      "structures": [
+        "be amenable to + 名词或动名词，表示愿意接受某事或做某事。这里的 to 是介词。",
+        "事物 + be amenable to + 方法或处理手段，表示某种方法适用。",
+        "an amenable colleague 形容一个容易合作的同事。"
+      ],
+      "collocations": [
+        "amenable to change",
+        "amenable to negotiation",
+        "amenable to treatment",
+        "amenable to analysis"
+      ],
+      "related": [
+        "amenability",
+        "amenably"
+      ],
+      "examples": [
+        {
+          "en": "She was amenable to changing the date of the meeting.",
+          "zh": "她愿意更改会议日期。"
+        },
+        {
+          "en": "Our neighbours were surprisingly amenable to the idea.",
+          "zh": "出乎意料，邻居们很乐意接受这个想法。"
+        },
+        {
+          "en": "The symptoms are usually amenable to treatment.",
+          "zh": "这些症状通常可以通过治疗得到缓解。"
+        },
+        {
+          "en": "Some aspects of creativity are less amenable to measurement.",
+          "zh": "创造力的某些方面不太容易量化。"
+        }
+      ],
+      "finance": {
+        "meaning": "在交易谈判中，表示一方愿意考虑调整条款，尚未作出承诺。",
+        "contrast": "谈及交易对手时，重点在意愿。谈及风险或数据时，重点在某种分析方法是否适用。两种用法都沿用普通英语的含义。",
+        "domains": [
+          "Counterparty Credit Risk",
+          "Market Risk"
+        ],
+        "collocations": [
+          "amenable to renegotiation",
+          "amenable to a haircut adjustment",
+          "amenable to stress testing"
+        ],
+        "examples": [
+          {
+            "en": "The counterparty is amenable to renegotiating the collateral terms.",
+            "zh": "交易对手愿意重新协商抵押品条款。"
+          },
+          {
+            "en": "The lender may be amenable to extending the maturity in return for a higher margin.",
+            "zh": "如果能获得更高的贷款利差，贷款人或许愿意延长贷款期限。"
+          },
+          {
+            "en": "For this portfolio, basis risk is more amenable to scenario analysis than to a single sensitivity measure.",
+            "zh": "就该投资组合而言，情景分析比单一敏感度指标更适合用来评估基差风险。"
+          }
+        ]
+      },
+      "synonyms": [
+        {
+          "word": "receptive",
+          "meaning": "乐于听取的",
+          "distinction": "强调愿意听取或考虑新想法。",
+          "example": {
+            "en": "The team was receptive to feedback.",
+            "zh": "团队愿意听取反馈。"
+          }
+        },
+        {
+          "word": "willing",
+          "meaning": "愿意的",
+          "distinction": "直接表达做某事的意愿，后接 to do。",
+          "example": {
+            "en": "He was willing to share his notes.",
+            "zh": "他愿意分享自己的笔记。"
+          }
+        },
+        {
+          "word": "cooperative",
+          "meaning": "配合的",
+          "distinction": "侧重在实际行动中与他人合作。",
+          "example": {
+            "en": "The staff were cooperative throughout the review.",
+            "zh": "整个审查过程中，员工都很配合。"
+          }
+        },
+        {
+          "word": "susceptible",
+          "meaning": "可受影响的",
+          "distinction": "在 susceptible to analysis 等正式搭配中表示可以分析。用于人时常指容易受不良影响。",
+          "example": {
+            "en": "The claim is susceptible to empirical verification.",
+            "zh": "这一说法可以通过实证方法加以验证。"
+          }
+        }
+      ],
+      "french": [
+        {
+          "term": "réceptif / réceptive",
+          "ipa": "/ʁe.sɛp.tif/ · /ʁe.sɛp.tiv/",
+          "syllables": "ré·cep·tif / ré·cep·tive",
+          "pronunciation": "开头的 r 在口腔后部摩擦。阳性词尾 /f/ 只送气，阴性 /v/ 要振动声带。",
+          "meaning": "乐于听取的，能接受的",
+          "pos": "adjective",
+          "grammar": "être réceptif à + 名词，强调愿意听取意见。à 与 les 合成 aux。",
+          "adjective": {
+            "ms": "réceptif",
+            "fs": "réceptive",
+            "mp": "réceptifs",
+            "fp": "réceptives",
+            "position": "作表语或放在名词后，如 un public réceptif。"
+          }
+        },
+        {
+          "term": "disposé(e) à",
+          "ipa": "/dis.po.ze a/",
+          "syllables": "dis·po·sé · à",
+          "pronunciation": "中间的 s 发 /z/，声带振动。词末 é 与 à 分开读，阴性多写的 e 不发音。",
+          "meaning": "愿意做某事的",
+          "pos": "adjective",
+          "grammar": "être disposé à + 不定式，较正式，直接说明愿意采取的行动。",
+          "adjective": {
+            "ms": "disposé",
+            "fs": "disposée",
+            "mp": "disposés",
+            "fp": "disposées",
+            "position": "多跟在 être 后作表语，也可放在名词后接补语。"
+          }
+        },
+        {
+          "term": "ouvert(e) à",
+          "ipa": "/u.vɛʁ a/ · /u.vɛʁ.ta/",
+          "syllables": "ou·vert / ou·verte · à",
+          "pronunciation": "ou 像“乌”。阳性词末 t 通常不读，阴性 ouverte 的 /t/ 会接到 à 前。",
+          "meaning": "对……持开放态度的",
+          "pos": "adjective",
+          "grammar": "être ouvert à + 名词，表示不排斥某个可能性。à + le 合成 au。",
+          "adjective": {
+            "ms": "ouvert",
+            "fs": "ouverte",
+            "mp": "ouverts",
+            "fp": "ouvertes",
+            "position": "表示态度时通常在名词后或作表语，如 une équipe ouverte au dialogue。"
+          }
+        },
+        {
+          "term": "se prêter à",
+          "ipa": "/sə pʁɛ.te a/",
+          "syllables": "se · prê·ter · à",
+          "pronunciation": "se 轻读。pr 连在一起，ê 像较开口的“诶”，词尾 er 发 /e/。",
+          "meaning": "适合，便于",
+          "pos": "verb",
+          "grammar": "事物 + se prêter à + 名词，用来判断某个用途是否合适。se 随主语变化。复合过去时常与主语配合，如 elles se sont prêtées à cet exercice。",
+          "verb": {
+            "infinitive": "se prêter",
+            "group": "1",
+            "regular": true,
+            "present": [
+              "je me prête",
+              "tu te prêtes",
+              "il / elle se prête",
+              "nous nous prêtons",
+              "vous vous prêtez",
+              "ils / elles se prêtent"
+            ],
+            "auxiliary": "être",
+            "participle": "prêté"
+          }
+        }
+      ],
+      "frenchExamples": [
+        {
+          "fr": "Elle est réceptive aux critiques constructives.",
+          "zh": "她愿意听取建设性的批评。",
+          "vocabulary": "réceptive 是愿意听取的，critiques constructives 是建设性的批评。",
+          "grammar": "elle 指她，est 是 être 的第三人称单数。réceptive 用阴性单数。aux 由 à 和 les 合并而成，后接复数名词。"
+        },
+        {
+          "fr": "La contrepartie est disposée à renégocier les conditions du contrat.",
+          "zh": "交易对手愿意重新协商合同条款。",
+          "vocabulary": "contrepartie 指交易对手，renégocier 是重新协商，conditions 指条款。",
+          "grammar": "la 标出阴性单数，disposée 也加 e。à 后的 renégocier 保留原形。les 表示特指这些条款，du 是 de 和 le 的合写，表示合同的。"
+        },
+        {
+          "fr": "Nous sommes ouverts à une autre solution.",
+          "zh": "我们愿意考虑另一种解决方案。",
+          "vocabulary": "ouverts 表示愿意考虑，une autre solution 是另一种解决方案。",
+          "grammar": "sommes 是 être 与 nous 的搭配。这里的我们是男性或混合群体，故用 ouverts。若全是女性则用 ouvertes。une 与阴性名词 solution 搭配。"
+        },
+        {
+          "fr": "Ces données se prêtent bien à une analyse statistique.",
+          "zh": "这些数据很适合做统计分析。",
+          "vocabulary": "données 指数据，bien 在这里表示很，analyse statistique 指统计分析。",
+          "grammar": "ces 是复数的“这些”。主语是复数，所以用 se prêtent，词尾 ent 不发音。à 引出用途，une 表明 analyse 是阴性单数。"
+        }
+      ],
+      "categories": [
+        "general",
+        "business",
+        "financial"
+      ],
+      "tags": [
+        "Collateral",
+        "Negotiation",
+        "Risk analysis"
+      ],
+      "sources": [],
+      "dateAdded": "2026-12-21",
+      "dateUpdated": "2026-12-21"
+    },
+    {
+      "id": "002",
+      "headword": "prevail",
+      "normalized": "prevail",
+      "ipa": "/prɪˈveɪl/",
+      "pos": "verb",
+      "definitions": [
+        "占上风",
+        "获胜",
+        "盛行",
+        "普遍存在"
+      ],
+      "additional": [
+        "prevail on / upon someone to do something 指费了一番口舌，终于说服某人做某事。",
+        "在合同中，一条规定 prevails over 另一条规定，表示发生冲突时前者优先适用。"
+      ],
+      "register": "不及物动词，语气偏正式，常见于新闻、市场评论和法律文本。表示说服时，upon 比 on 更正式。",
+      "structures": [
+        "A prevails over B，表示 A 胜过 B 或优先于 B。",
+        "情绪、局面或惯例 + prevail in / among + 范围，表示普遍存在。",
+        "prevail on / upon + 人 + to do，表示说服某人采取行动。"
+      ],
+      "collocations": [
+        "prevail over",
+        "common sense prevails",
+        "conditions prevail",
+        "prevail upon someone"
+      ],
+      "related": [
+        "prevailing",
+        "prevalent",
+        "prevalence"
+      ],
+      "examples": [
+        {
+          "en": "In the end, common sense prevailed.",
+          "zh": "最终，常识占了上风。"
+        },
+        {
+          "en": "The home side prevailed over the visitors by a single point.",
+          "zh": "主队以一分的优势战胜了客队。"
+        },
+        {
+          "en": "A sense of calm prevailed throughout the village.",
+          "zh": "整个村庄笼罩在一片宁静之中。"
+        },
+        {
+          "en": "We prevailed upon her to stay for dinner.",
+          "zh": "我们终于说服她留下来吃晚饭。"
+        }
+      ],
+      "finance": {
+        "meaning": "在市场评论中，指某种情绪或交易环境在一段时期内占主导地位。",
+        "contrast": "情绪作主语时，描述市场状态。合同条款作主语时，说明冲突时的适用顺序。两者都不表示未来一定如此。",
+        "domains": [
+          "Global Markets",
+          "Financial Regulation"
+        ],
+        "collocations": [
+          "risk aversion prevails",
+          "tight funding conditions prevail",
+          "shall prevail over"
+        ],
+        "examples": [
+          {
+            "en": "Risk aversion continues to prevail in financial markets.",
+            "zh": "风险厌恶情绪继续主导金融市场。"
+          },
+          {
+            "en": "If tight funding conditions prevail, banks may shorten the tenor of new lending.",
+            "zh": "如果融资环境持续偏紧，银行可能缩短新增贷款的期限。"
+          },
+          {
+            "en": "Under this agreement, the terms of the confirmation prevail over any inconsistent terms in the master agreement for that transaction.",
+            "zh": "根据本协议，就该笔交易而言，确认书中的条款优先于主协议中与之冲突的条款。"
+          }
+        ]
+      },
+      "synonyms": [
+        {
+          "word": "triumph",
+          "meaning": "获胜",
+          "distinction": "突出克服困难后的胜利，语气更强。",
+          "example": {
+            "en": "The underdogs triumphed against the odds.",
+            "zh": "不被看好的一方克服重重困难，赢得了胜利。"
+          }
+        },
+        {
+          "word": "predominate",
+          "meaning": "占主导地位",
+          "distinction": "侧重数量、比例或影响力上的优势。",
+          "example": {
+            "en": "Small firms predominate in this sector.",
+            "zh": "小企业在这个行业占多数。"
+          }
+        },
+        {
+          "word": "persist",
+          "meaning": "持续存在",
+          "distinction": "侧重延续时间，可以描述并不占主导的现象。",
+          "example": {
+            "en": "Uncertainty persisted until mid-June.",
+            "zh": "不确定性一直持续到六月中旬。"
+          }
+        },
+        {
+          "word": "persuade",
+          "meaning": "说服",
+          "distinction": "对应 prevail upon 的用法，更日常，可直接接人作宾语。",
+          "example": {
+            "en": "I persuaded him to take a break.",
+            "zh": "我说服他休息了一会儿。"
+          }
+        }
+      ],
+      "french": [
+        {
+          "term": "prévaloir",
+          "ipa": "/pʁe.va.lwaʁ/",
+          "syllables": "pré·va·loir",
+          "pronunciation": "pr 连读，oi 发 /wa/，接近“哇”，末尾 r 在口腔后部摩擦。",
+          "meaning": "占上风，优先适用",
+          "pos": "verb",
+          "grammar": "prévaloir sur + 名词，语气正式。单独使用也可表示某种情况占主导。与 se prévaloir de（援引、凭借）区分。",
+          "verb": {
+            "infinitive": "prévaloir",
+            "group": "3",
+            "regular": false,
+            "present": [
+              "je prévaux",
+              "tu prévaux",
+              "il / elle prévaut",
+              "nous prévalons",
+              "vous prévalez",
+              "ils / elles prévalent"
+            ],
+            "auxiliary": "avoir",
+            "participle": "prévalu"
+          }
+        },
+        {
+          "term": "l’emporter",
+          "ipa": "/lɑ̃.pɔʁ.te/",
+          "syllables": "l’em·por·ter",
+          "pronunciation": "em 读鼻化元音 /ɑ̃/，嘴巴张开，末尾不另加 m 音。词尾 er 读 /e/。",
+          "meaning": "胜出，占上风",
+          "pos": "verb",
+          "grammar": "l’emporter sur + 对手或另一种因素。固定表达中的 l’ 是省音的 le，变位时保留。",
+          "verb": {
+            "infinitive": "l’emporter",
+            "group": "1",
+            "regular": true,
+            "present": [
+              "je l’emporte",
+              "tu l’emportes",
+              "il / elle l’emporte",
+              "nous l’emportons",
+              "vous l’emportez",
+              "ils / elles l’emportent"
+            ],
+            "auxiliary": "avoir",
+            "participle": "emporté"
+          }
+        },
+        {
+          "term": "régner",
+          "ipa": "/ʁe.ɲe/",
+          "syllables": "ré·gner",
+          "pronunciation": "gn 合起来读 /ɲ/，近似“捏”的开头。règne 里的 è 比 é 开口更大。",
+          "meaning": "盛行，笼罩",
+          "pos": "verb",
+          "grammar": "一种气氛 + régner dans / sur + 场所，强调某种状态弥漫于此。按第一组变位，在 je、tu、il / elle 和 ils / elles 的形式中，词干的 é 变为 è。",
+          "verb": {
+            "infinitive": "régner",
+            "group": "1",
+            "regular": true,
+            "present": [
+              "je règne",
+              "tu règnes",
+              "il / elle règne",
+              "nous régnons",
+              "vous régnez",
+              "ils / elles règnent"
+            ],
+            "auxiliary": "avoir",
+            "participle": "régné"
+          }
+        },
+        {
+          "term": "convaincre",
+          "ipa": "/kɔ̃.vɛ̃kʁ/",
+          "syllables": "con·vaincre",
+          "pronunciation": "on 与 ain 是两个不同的鼻化元音。先圆唇再展唇，末尾 /kʁ/ 连读。",
+          "meaning": "说服，使信服",
+          "pos": "verb",
+          "grammar": "convaincre quelqu’un de + 不定式，对应 prevail upon someone to do something。convaincre quelqu’un que + 从句表示使人相信某事。",
+          "verb": {
+            "infinitive": "convaincre",
+            "group": "3",
+            "regular": false,
+            "present": [
+              "je convaincs",
+              "tu convaincs",
+              "il / elle convainc",
+              "nous convainquons",
+              "vous convainquez",
+              "ils / elles convainquent"
+            ],
+            "auxiliary": "avoir",
+            "participle": "convaincu"
+          }
+        }
+      ],
+      "frenchExamples": [
+        {
+          "fr": "En cas de conflit, cette clause prévaut sur les autres.",
+          "zh": "如有冲突，本条款优先于其他条款。",
+          "vocabulary": "en cas de 表示在……情况下，clause 是条款，les autres 指其他条款。",
+          "grammar": "cette 用于阴性单数名词 clause 前，意思是这条。prévaut 是第三人称单数，sur 引出优先于什么。"
+        },
+        {
+          "fr": "La prudence l’emporte sur l’optimisme.",
+          "zh": "谨慎情绪压过了乐观情绪。",
+          "vocabulary": "prudence 是谨慎，optimisme 是乐观。",
+          "grammar": "la 与阴性名词 prudence 搭配。l’emporte 中的 l’ 属于固定表达。l’optimisme 中的 l’ 则是阳性冠词 le 遇到元音后省掉 e。"
+        },
+        {
+          "fr": "Un climat d’incertitude règne sur les marchés.",
+          "zh": "市场笼罩在一片不确定的气氛中。",
+          "vocabulary": "un climat 是一种氛围，incertitude 是不确定性，marchés 指市场。",
+          "grammar": "de 在元音前缩成 d’。主语的中心词 climat 为单数，所以用 règne。sur les marchés 是表示在市场上的常见说法。"
+        },
+        {
+          "fr": "Nous avons convaincu le client de patienter.",
+          "zh": "我们说服了客户再等一等。",
+          "vocabulary": "client 是客户，patienter 表示耐心等待。",
+          "grammar": "avons 是 avoir 的 nous 形式，加过去分词 convaincu 表示已完成。le client 是被说服的人，de 后接动词原形，说明要做什么。"
+        }
+      ],
+      "categories": [
+        "general",
+        "financial"
+      ],
+      "tags": [
+        "Market sentiment",
+        "Risk aversion",
+        "Contracts"
+      ],
+      "sources": [],
+      "dateAdded": "2026-12-21",
+      "dateUpdated": "2026-12-21"
+    },
+    {
+      "id": "003",
+      "headword": "prevailing",
+      "normalized": "prevailing",
+      "ipa": "/prɪˈveɪ.lɪŋ/",
+      "pos": "adjective",
+      "definitions": [
+        "当前普遍存在的",
+        "占主导地位的",
+        "现行的"
+      ],
+      "additional": [
+        "prevailing wind 指某地在特定时期最常见的风向。",
+        "法律英语中 the prevailing party 指胜诉方，此处取 prevail 的获胜义。"
+      ],
+      "register": "常见于正式说明、研究和市场报告。强调某个时期或范围内占主导的状况，所指时间由上下文决定。",
+      "structures": [
+        "prevailing + 名词，通常放在名词前，如 the prevailing view。",
+        "the conditions prevailing at the time 中，prevailing 是现在分词，后接时间状语，一起修饰 conditions。",
+        "the prevailing view is that + 从句，用于引出主流观点。"
+      ],
+      "collocations": [
+        "prevailing conditions",
+        "prevailing opinion",
+        "prevailing winds",
+        "the prevailing view"
+      ],
+      "related": [
+        "prevail",
+        "prevalent",
+        "prevalence"
+      ],
+      "examples": [
+        {
+          "en": "The prevailing view is that the plan needs more time.",
+          "zh": "普遍看法是，这项计划还需要更多时间。"
+        },
+        {
+          "en": "The prevailing winds come from the west.",
+          "zh": "这里盛行西风。"
+        },
+        {
+          "en": "Her work challenged the prevailing attitudes of the time.",
+          "zh": "她的作品挑战了当时的主流观念。"
+        },
+        {
+          "en": "The rules reflected the conditions prevailing in the 1990s.",
+          "zh": "这些规则反映了二十世纪九十年代的普遍状况。"
+        }
+      ],
+      "finance": {
+        "meaning": "指交易或估值时点通行的市场利率、价格或其他市场条件。",
+        "contrast": "修饰市场报价时，强调参照时点的市场水平。合约约定的固定利率可能与当时的市场利率不同。修饰规定时，强调当时有效。",
+        "domains": [
+          "Derivatives",
+          "Global Markets",
+          "Market Risk"
+        ],
+        "collocations": [
+          "prevailing market interest rates",
+          "prevailing exchange rate",
+          "prevailing credit spreads",
+          "prevailing market conditions"
+        ],
+        "examples": [
+          {
+            "en": "The swap is priced based on prevailing market interest rates.",
+            "zh": "该互换合约以当前市场利率为基础定价。"
+          },
+          {
+            "en": "At inception, the desk set the fixed rate using the prevailing swap curve.",
+            "zh": "交易达成时，交易台根据当时的互换利率曲线确定了固定利率。"
+          },
+          {
+            "en": "The valuation team compared the model inputs with credit spreads prevailing at the reporting date.",
+            "zh": "估值团队将模型输入值与报告日的市场信用利差进行了比较。"
+          }
+        ]
+      },
+      "synonyms": [
+        {
+          "word": "current",
+          "meaning": "当前的",
+          "distinction": "只限定时间，未必强调普遍性。",
+          "example": {
+            "en": "Our current lease ends in July.",
+            "zh": "我们目前的租约七月到期。"
+          }
+        },
+        {
+          "word": "dominant",
+          "meaning": "占支配地位的",
+          "distinction": "强调相对影响力或控制力。",
+          "example": {
+            "en": "Cost was the dominant factor in the decision.",
+            "zh": "成本是这项决定的主导因素。"
+          }
+        },
+        {
+          "word": "prevalent",
+          "meaning": "普遍存在的",
+          "distinction": "强调广泛分布，常作表语并与 in 或 among 连用。",
+          "example": {
+            "en": "The practice is prevalent among small firms.",
+            "zh": "这种做法在小企业中很普遍。"
+          }
+        },
+        {
+          "word": "going",
+          "meaning": "通行的",
+          "distinction": "在 the going rate 中指通常收取的价格，较口语化。",
+          "example": {
+            "en": "What is the going rate for a private lesson?",
+            "zh": "一对一课程现在通常收费多少？"
+          }
+        }
+      ],
+      "french": [
+        {
+          "term": "actuel / actuelle",
+          "ipa": "/ak.tɥɛl/",
+          "syllables": "ac·tuel / ac·tuelle",
+          "pronunciation": "发 /ɥ/ 时先摆出“鱼”的圆唇口形，再快速滑向 /ɛ/。阴阳性读音相同。",
+          "meaning": "当前的，现时的",
+          "pos": "adjective",
+          "grammar": "les taux actuels 指当前利率。actuel 强调时间，英语 actual 的“实际的”通常译为 réel。",
+          "adjective": {
+            "ms": "actuel",
+            "fs": "actuelle",
+            "mp": "actuels",
+            "fp": "actuelles",
+            "position": "一般放在名词后，如 la situation actuelle。强调现任身份时也可前置。"
+          }
+        },
+        {
+          "term": "dominant / dominante",
+          "ipa": "/dɔ.mi.nɑ̃/ · /dɔ.mi.nɑ̃t/",
+          "syllables": "do·mi·nant / do·mi·nante",
+          "pronunciation": "an 是鼻化元音。阳性词尾 t 不读，阴性词尾可听到 /t/。",
+          "meaning": "占主导地位的",
+          "pos": "adjective",
+          "grammar": "用来强调相对优势，如 une tendance dominante。说盛行风可用 les vents dominants。",
+          "adjective": {
+            "ms": "dominant",
+            "fs": "dominante",
+            "mp": "dominants",
+            "fp": "dominantes",
+            "position": "通常放在被修饰的名词之后。"
+          }
+        },
+        {
+          "term": "en vigueur",
+          "ipa": "/ɑ̃ vi.ɡœʁ/",
+          "syllables": "en · vi·gueur",
+          "pronunciation": "en 是鼻化元音。gu 读硬音 /ɡ/，发 /œ/ 时像发“诶”那样张口，再把嘴唇收圆。",
+          "meaning": "现行的，生效中的",
+          "pos": "phrase",
+          "grammar": "不变短语，多放在法律、规定或协议后，也可说 être en vigueur。entrer en vigueur 是开始生效。"
+        },
+        {
+          "term": "du moment",
+          "ipa": "/dy mɔ.mɑ̃/",
+          "syllables": "du · mo·ment",
+          "pronunciation": "du 的 u 接近“鱼”的韵母。ment 读 /mɑ̃/，不单独读末尾的 t。",
+          "meaning": "当下的，当时的",
+          "pos": "phrase",
+          "grammar": "名词 + du moment，突出当下或当时的情况，常暗含暂时性。du 是 de + le，moment 是阳性单数名词。整个短语不随前面的名词变化。"
+        }
+      ],
+      "frenchExamples": [
+        {
+          "fr": "Le prix du swap dépend des taux d’intérêt actuels.",
+          "zh": "这笔互换的价格取决于当前利率。",
+          "vocabulary": "prix 是价格，swap 是互换，taux d’intérêt 指利率。",
+          "grammar": "dépend 是 dépendre de（取决于）的单数形式。du 是 de + le，des 在这里是 de + les。taux 是阳性复数，所以形容词用 actuels。"
+        },
+        {
+          "fr": "La tendance dominante reste à la baisse.",
+          "zh": "主要趋势依然是下行。",
+          "vocabulary": "tendance 是趋势，reste 表示仍然是，à la baisse 表示向下。",
+          "grammar": "la 标明 tendance 为阴性单数，dominante 要加 e。reste 与单数主语搭配。à la 中的 la 是阴性冠词，两个词保留原形。"
+        },
+        {
+          "fr": "Les règles en vigueur protègent les investisseurs.",
+          "zh": "现行规则保护投资者。",
+          "vocabulary": "règles 是规则，protéger 是保护，investisseurs 是投资者。",
+          "grammar": "les 表示复数。en vigueur 放在 règles 后，形式固定。主语是复数，protéger 变为 protègent，末尾 ent 不发音。"
+        },
+        {
+          "fr": "Notre stratégie dépend des conditions du moment.",
+          "zh": "我们的策略取决于当时的情况。",
+          "vocabulary": "notre stratégie 指我们的策略，conditions du moment 指当时的条件。",
+          "grammar": "notre 用来修饰单数名词。dépend de 后接 les conditions，de 与 les 合成 des。du moment 中的 du 则由 de 和 le 合成。"
+        }
+      ],
+      "categories": [
+        "general",
+        "business",
+        "financial"
+      ],
+      "tags": [
+        "Interest rates",
+        "Swaps",
+        "Valuation"
+      ],
+      "sources": [],
+      "dateAdded": "2026-12-21",
+      "dateUpdated": "2026-12-21"
+    },
+    {
+      "id": "004",
+      "headword": "illustration",
+      "normalized": "illustration",
+      "ipa": "/ˌɪl.əˈstreɪ.ʃən/",
+      "pos": "noun",
+      "definitions": [
+        "插图",
+        "实例",
+        "示例",
+        "说明与阐释"
+      ],
+      "additional": [
+        "不可数时也指插画创作这门技艺。",
+        "by way of illustration 用于引出例子，可译为“举例来说”。"
+      ],
+      "register": "中性至正式。指具体图片或例子时可数。指说明这一行为或插画技艺时常不可数。",
+      "structures": [
+        "an illustration of + 名词，表示……的插图或例证。",
+        "an illustration of how + 从句，说明某事如何发生或运作。",
+        "for illustration purposes / for illustrative purposes，表示为了说明问题。"
+      ],
+      "collocations": [
+        "a clear illustration of",
+        "by way of illustration",
+        "for illustration purposes",
+        "a book illustration"
+      ],
+      "related": [
+        "illustrate",
+        "illustrative",
+        "illustrator"
+      ],
+      "examples": [
+        {
+          "en": "The book contains a detailed illustration of the human heart.",
+          "zh": "书中有一幅细致的人体心脏插图。"
+        },
+        {
+          "en": "This case is a useful illustration of how habits form.",
+          "zh": "这个案例很好地说明了习惯是怎样形成的。"
+        },
+        {
+          "en": "By way of illustration, consider a family with two children.",
+          "zh": "举例来说，设想一个有两个孩子的家庭。"
+        },
+        {
+          "en": "She studied illustration at art school.",
+          "zh": "她在艺术院校学习插画创作。"
+        }
+      ],
+      "finance": {
+        "meaning": "在估值或风险报告中，引出为解释计算方法而设定的假设或算例。",
+        "contrast": "for illustration purposes 限定了数字的用途。阅读报告时要区分示例、实际持仓和预测。互换的名义本金是计算现金流的参考金额，不能直接当作信用风险敞口。",
+        "domains": [
+          "Derivatives",
+          "Counterparty Credit Risk",
+          "Internal Audit"
+        ],
+        "collocations": [
+          "for illustration purposes only",
+          "a numerical illustration",
+          "an illustration of exposure netting"
+        ],
+        "examples": [
+          {
+            "en": "For illustration purposes, assume the swap has a notional amount of £10 million.",
+            "zh": "为便于说明，假设该互换合约的名义本金为 1,000 万英镑。"
+          },
+          {
+            "en": "The figures are provided for illustration only and do not represent actual portfolio returns.",
+            "zh": "这些数字仅用于举例说明，并不代表投资组合的实际回报。"
+          },
+          {
+            "en": "The audit team requested a numerical illustration of how the bank calculates replacement cost after collateral.",
+            "zh": "审计团队要求银行用一个数值示例说明如何计算计入抵押品后的重置成本。"
+          }
+        ]
+      },
+      "synonyms": [
+        {
+          "word": "example",
+          "meaning": "例子",
+          "distinction": "适用范围最广，可直接列举同类事物中的一个。",
+          "example": {
+            "en": "A robin is an example of a songbird.",
+            "zh": "知更鸟是鸣禽的一种。"
+          }
+        },
+        {
+          "word": "instance",
+          "meaning": "实例",
+          "distinction": "侧重抽象现象在某一次具体情形中的体现。",
+          "example": {
+            "en": "We found one instance of double counting.",
+            "zh": "我们发现了一处重复计算的情况。"
+          }
+        },
+        {
+          "word": "diagram",
+          "meaning": "示意图",
+          "distinction": "特指用线条或符号表示结构、流程或关系的图。",
+          "example": {
+            "en": "The diagram shows how the pump works.",
+            "zh": "这张示意图展示了泵的工作原理。"
+          }
+        },
+        {
+          "word": "demonstration",
+          "meaning": "演示，例证",
+          "distinction": "强调通过过程展示原理或效果。",
+          "example": {
+            "en": "The instructor gave a short demonstration of the technique.",
+            "zh": "老师简短地演示了这项技巧。"
+          }
+        }
+      ],
+      "french": [
+        {
+          "term": "une illustration",
+          "ipa": "/yn i.ly.stʁa.sjɔ̃/",
+          "syllables": "une · i·llu·stra·tion",
+          "pronunciation": "une 的 u 和 illustration 里的 u 都接近“鱼”的韵母。tion 读 /sjɔ̃/，以鼻化元音收尾。",
+          "meaning": "插图，例证",
+          "pos": "noun",
+          "grammar": "une illustration de + 名词，可指图画，也可指体现某个道理的例子。定冠词 la 在元音前省音为 l’。",
+          "noun": {
+            "gender": "feminine",
+            "definite": "l’illustration",
+            "indefinite": "une illustration",
+            "plural": "les illustrations / des illustrations"
+          }
+        },
+        {
+          "term": "un exemple",
+          "ipa": "/œ̃.nɛɡ.zɑ̃pl/",
+          "syllables": "un · ex·emple",
+          "pronunciation": "un 与 exemple 连音，能听到 /n/。这里的 x 读 /ɡz/，词尾 /pl/ 连读。",
+          "meaning": "例子，示例",
+          "pos": "noun",
+          "grammar": "donner un exemple de + 名词，意思是举一个……的例子。par exemple 表示例如，不加冠词。",
+          "noun": {
+            "gender": "masculine",
+            "definite": "l’exemple",
+            "indefinite": "un exemple",
+            "plural": "les exemples / des exemples"
+          }
+        },
+        {
+          "term": "une explication",
+          "ipa": "/yn ɛks.pli.ka.sjɔ̃/",
+          "syllables": "une · ex·pli·ca·tion",
+          "pronunciation": "这里的 x 发 /ks/。注意把 pli 的两个辅音连起来，tion 读 /sjɔ̃/。",
+          "meaning": "解释，说明",
+          "pos": "noun",
+          "grammar": "donner une explication de + 现象，侧重说明原因或原理。也可用 fournir une explication à + 人，表示向某人作解释。",
+          "noun": {
+            "gender": "feminine",
+            "definite": "l’explication",
+            "indefinite": "une explication",
+            "plural": "les explications / des explications"
+          }
+        },
+        {
+          "term": "à titre d’illustration",
+          "ipa": "/a titʁ di.ly.stʁa.sjɔ̃/",
+          "syllables": "à · titre · d’i·llu·stra·tion",
+          "pronunciation": "titre 末尾的 /tʁ/ 紧接着读，d’ 和后面的 i 连成 /di/。",
+          "meaning": "作为示例，为便于说明",
+          "pos": "phrase",
+          "grammar": "正式固定短语，常放在句首，后面用逗号。à titre de 后不加冠词，de 在 illustration 前省成 d’。"
+        }
+      ],
+      "frenchExamples": [
+        {
+          "fr": "Cette illustration montre les différentes parties du cœur.",
+          "zh": "这幅插图展示了心脏的各个部分。",
+          "vocabulary": "montre 表示展示，parties 是部分，cœur 是心脏。",
+          "grammar": "cette 用在阴性单数名词 illustration 前。différentes 与 parties 一样是阴性复数。du 由 de 和 le 合成，表示心脏的。"
+        },
+        {
+          "fr": "Prenons un exemple simple.",
+          "zh": "我们举一个简单的例子吧。",
+          "vocabulary": "prendre 在这里表示选取，exemple simple 是简单的例子。",
+          "grammar": "prenons 是 prendre 的第一人称复数命令式，省略 nous，表示提议大家一起做。un 与阳性单数名词 exemple 搭配。"
+        },
+        {
+          "fr": "Elle a donné une explication claire du calcul.",
+          "zh": "她清楚地解释了计算过程。",
+          "vocabulary": "donner une explication 指作出解释，calcul 指计算。",
+          "grammar": "a 是 avoir 的第三人称单数，与 donné 构成复合过去时。une 和 claire 都与阴性单数 explication 配合。du calcul 表示关于这项计算。"
+        },
+        {
+          "fr": "À titre d’illustration, supposons que le montant notionnel du swap soit de dix millions de livres sterling.",
+          "zh": "为便于说明，假设这笔互换的名义本金为一千万英镑。",
+          "vocabulary": "montant notionnel 是名义本金，livres sterling 是英镑，supposons 表示让我们假设。",
+          "grammar": "supposons que 在这里引出假设，être 用虚拟式第三人称单数 soit。être de + 金额表示数额为多少。million 是名词，十个百万加 s，再用 de 引出货币单位。"
+        }
+      ],
+      "categories": [
+        "general",
+        "business",
+        "financial"
+      ],
+      "tags": [
+        "Swaps",
+        "Notional amount",
+        "Reporting"
+      ],
+      "sources": [],
+      "dateAdded": "2026-12-21",
+      "dateUpdated": "2026-12-21"
+    }
+  ]
+}
+</script>
+<!-- VOCABULARY DATA END -->
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const norm = s => s.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/gu,' ');
+const fold = s => norm(s).normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
+const dateText = s => new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const names = {general:'General English',business:'Business English',financial:'Financial English'};
+const parts = {adjective:'adj.',noun:'n.',verb:'v.',adverb:'adv.',phrase:'phr.',preposition:'prep.',conjunction:'conj.'};
+const frenchParts = {adjective:'形容词',verb:'动词',noun:'名词',phrase:'短语',adverb:'副词',preposition:'介词',conjunction:'连词'};
+const dict = new Map();
+const index = new Map();
+const fields = ['category','domain','tag','date'];
+const small = matchMedia('(max-width: 800px)');
+let data, entries, results=[], current, detailed=false;
+
+// All dictionary material is plain text, including search terms, source quotations and IPA.
+function el(tag, cls, text, lang){
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(text!=null) node.textContent=text;
+  if(lang) node.lang=lang;
+  return node;
+}
+function icon(id){
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'), use=document.createElementNS(ns,'use');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  use.setAttribute('href','#'+id);
+  svg.append(use);
+  return svg;
+}
+function btn(text,cls,fn,label){
+  const b=el('button',cls,text);
+  b.type='button';
+  if(label) b.setAttribute('aria-label',label);
+  b.addEventListener('click',fn);
+  return b;
+}
+function row(cls,...children){
+  const r=el('div',cls);
+  r.append(...children);
+  return r;
+}
+const zh = (text,cls) => el('p',cls,text,'zh-Hans');
+function note(label,text){
+  const p=zh('','note');
+  p.append(el('b','',label),text);
+  return p;
+}
+function bullets(lines){
+  const ul=el('ul');
+  for(const s of lines) ul.append(el('li','',s,'zh-Hans'));
+  return ul;
+}
+function chips(items){
+  return row('chips',...items.map(x=>el('span','chip',x)));
+}
+function pair(x, target=''){
+  const p=el('p'), start=target ? x.en.toLowerCase().indexOf(target.toLowerCase()) : -1;
+  if(start<0) p.textContent=x.en;
+  else p.append(x.en.slice(0,start),el('strong','highlight',x.en.slice(start,start+target.length)),x.en.slice(start+target.length));
+  return row('pair',p,zh(x.zh));
+}
+function heading(name,symbol){
+  const h=el('h3');
+  h.append(icon(symbol),name);
+  return h;
+}
+function section(name,symbol,id){
+  const s=el('section','section');
+  if(id) s.id=id;
+  s.append(heading(name,symbol));
+  return s;
+}
+function table(labels,rows,caption){
+  const t=el('table');
+  t.setAttribute('aria-label',caption);
+  const head=t.createTHead().insertRow();
+  for(const label of labels) head.append(el('th','',label,'zh-Hans'));
+  const body=t.createTBody();
+  for(const values of rows){
+    const tr=body.insertRow();
+    for(const v of values) tr.append(el('td','',v,/[一-龥]/u.test(v)?'zh-Hans':'fr'));
+  }
+  return t;
+}
+function entryHead(e,printing){
+  const head=el('div','entry-head');
+  const name=el('h2','',e.headword);
+  if(!printing) name.id='word';
+  const top=row('line',row('title',name,el('span','pos',e.pos)));
+  const i=results.indexOf(e);
+  if(!printing){
+    const prev=btn('','square',()=>step(-1),'Previous entry'),next=btn('','square',()=>step(1),'Next entry');
+    prev.append(icon('prev'));
+    next.append(icon('next'));
+    prev.disabled=i===0;
+    next.disabled=i===results.length-1;
+    top.append(row('nav',prev,el('span','',(i+1)+' / '+results.length),next));
+  }
+  const defs=zh('','definitions');
+  e.definitions.forEach((s,i)=>defs.append(el('span','',s+(i+1===e.definitions.length?'':'，'))));
+  head.append(top,row('phonetic',el('span','uk','UK'),e.ipa),defs);
+  return head;
+}
+function english(e,full,printing){
+  const block=section(full?'English usage':'Example','quote',printing?'':'english');
+  if(full){
+    if(e.additional.length) block.append(el('h4','','其他含义'),bullets(e.additional));
+    block.append(note('语域',e.register),el('h4','','常用结构'),bullets(e.structures),el('h4','','Common collocations'),chips(e.collocations));
+    if(e.related.length){
+      const related=row('related');
+      for(const form of e.related){
+        const match=dict.get(norm(form));
+        if(!match||printing) related.append(el('span','',form));
+        else{
+          const go=btn(form,'link',()=>{if(!results.includes(match)) reset(true); selectEntry(match)});
+          go.append(icon('next'));
+          related.append(go);
+        }
+      }
+      block.append(el('h4','','Related forms'),related);
+    }
+    for(const source of e.sources) block.append(el('h4','','Source sentence'),pair({en:source.sentence,zh:source.interpretation},e.headword));
+    block.append(el('h4','','Examples'));
+  }
+  for(const x of full?e.examples:e.examples.slice(0,1)) block.append(pair(x,e.headword));
+  return block;
+}
+function finance(e,full,printing){
+  const f=e.finance;
+  const box=el('section','box');
+  if(!printing) box.id='finance';
+  box.append(row('line',heading('Financial context','chart'),el('span','topic',full?f.domains.join(' · '):f.domains[0])),zh(f.meaning));
+  if(full) box.append(zh(f.contrast),chips(f.collocations));
+  for(const x of full?f.examples:f.examples.slice(0,1)) box.append(pair(x,e.headword));
+  return box;
+}
+function synonyms(e,full,printing){
+  const block=section('Synonyms','syn',printing?'':'synonyms');
+  const compact=row('synonyms');
+  for(const x of e.synonyms){
+    if(full) block.append(row('unit',row('term',el('b','',x.word),el('span','',x.meaning,'zh-Hans')),zh(x.distinction,'note'),pair(x.example,x.word)));
+    else{
+      const s=el('span');
+      s.append(el('b','',x.word),el('span','',x.meaning,'zh-Hans'));
+      compact.append(s);
+    }
+  }
+  if(!full) block.append(compact);
+  return block;
+}
+function frenchTerm(x,full){
+  const unit=row(full?'unit':'',row('term',el('b','',x.term,'fr'),el('span','ipa',x.ipa)),zh(x.meaning,'translation'));
+  if(!full) return unit;
+  unit.append(note('词性',frenchParts[x.pos]||x.pos),note('音节',x.syllables),note('发音提示（近似，以 IPA 为准）',x.pronunciation),note('用法',x.grammar));
+  if(x.adjective){
+    const a=x.adjective;
+    unit.append(table(['性别','单数','复数'],[['阳性',a.ms,a.mp],['阴性',a.fs,a.fp]],x.term+' agreement'),note('位置',a.position));
+  }
+  if(x.noun){
+    const n=x.noun;
+    unit.append(note('性别',n.gender==='feminine'?'阴性':'阳性'),table(['冠词','名词形式'],[['定冠词 · 单数',n.definite],['不定冠词 · 单数',n.indefinite],['复数',n.plural]],x.term+' articles'));
+  }
+  if(x.verb){
+    const v=x.verb;
+    unit.append(note('不定式',v.infinitive+' · 第 '+v.group+' 组 · '+(v.regular?'规则变化':'不规则变化')),
+      table(['直陈式现在时 · 单数','复数'],[0,1,2].map(i=>[v.present[i],v.present[i+3]]),v.infinitive+' present'),
+      note('助动词',v.auxiliary),note('过去分词',v.participle));
+  }
+  return unit;
+}
+function renderEntry(node,e,printing=false){
+  const full=detailed;
+  node.replaceChildren(entryHead(e,printing));
+  node.classList.toggle('detail',full);
+  if(full&&!printing){
+    const jump=row('jump');
+    for(const [id,title] of [['english','English'],['finance','Finance'],['synonyms','Synonyms'],['french','French'],['grammar','French examples']]){
+      if(id==='finance'&&!e.finance) continue;
+      const a=el('a','',title);
+      a.href='#'+id;
+      jump.append(a);
+    }
+    node.append(jump);
+  }
+  node.append(english(e,full,printing));
+  if(e.finance) node.append(finance(e,full,printing));
+  if(!full){
+    const c=section('Collocations','link');
+    c.append(chips(e.collocations));
+    node.append(c);
+  }
+  if(e.synonyms.length) node.append(synonyms(e,full,printing));
+  const fr=section('French equivalents','languages',printing?'':'french');
+  const terms=e.french.map(x=>frenchTerm(x,full));
+  if(full) fr.append(...terms);
+  else fr.append(row('equivalents',...terms));
+  node.append(fr);
+  if(full){
+    const grammar=section('French examples & grammar','book',printing?'':'grammar');
+    for(const x of e.frenchExamples){
+      grammar.append(row('unit',row('pair',el('p','',x.fr,'fr'),zh(x.zh)),note('词汇',x.vocabulary),note('语法',x.grammar)));
+    }
+    node.append(grammar,el('div','meta',e.categories.map(k=>names[k]).join(' · ')+(e.tags.length?'  /  '+e.tags.join(' · '):'')));
+  }
+  const meta=row('meta',el('span','','#'+e.id),el('span','','Added '+dateText(e.dateAdded)));
+  if(full) meta.append(el('span','','Updated '+dateText(e.dateUpdated)),el('span','','Search key · '+e.normalized));
+  if(!printing) meta.append(btn(full?'Back to top':'See full entry','link',()=>{setMode(true);window.scrollTo(0,0)}));
+  node.append(meta);
+}
+
+// Navigation and filtering operate on the same entry objects as the reader and review deck.
+function searchText(e){
+  const f=e.finance;
+  return [e.headword,...e.definitions,...e.additional,...e.collocations,...e.tags,
+    ...e.synonyms.flatMap(x=>[x.word,x.meaning]),
+    ...e.french.flatMap(x=>[x.term,x.term.replace('(e)',''),x.term.replace('(e)','e'),x.meaning,...(x.adjective ? [x.adjective.ms,x.adjective.fs,x.adjective.mp,x.adjective.fp]:[]),
+      ...(x.noun?[x.noun.definite,x.noun.plural]:[]),...(x.verb?[x.verb.infinitive,...x.verb.present]:[])]),
+    ...(f?[f.meaning,...f.domains,...f.collocations]:[])].map(fold).join('\n');
+}
+const byId=(a,b)=>Number(a.id)-Number(b.id);
+const byDate=(a,b)=>a.dateAdded.localeCompare(b.dateAdded)||byId(a,b);
+const orderBy={
+  id:byId, az:(a,b)=>a.headword.localeCompare(b.headword,'en',{sensitivity:'base'})||byId(a,b),
+  old:byDate, new:(a,b)=>byDate(b,a)
+};
+function renderList(){
+  const list=$('wordList');
+  const buttons=results.map(e=>{
+    const b=btn('','word',()=>selectEntry(e));
+    const title=el('span','label');
+    title.append(el('b','',e.headword),el('em','',parts[e.pos]||e.pos));
+    const gloss=el('span','gloss',e.definitions.join('，'),'zh-Hans');
+    b.append(el('span','id',e.id),el('span','preview'),icon('next'));
+    b.querySelector('.preview').append(title,gloss);
+    b.title=e.headword+' · '+gloss.textContent;
+    return b;
+  });
+  list.replaceChildren(...buttons);
+  list.hidden=!results.length;
+}
+function show(){
+  const none=!current;
+  $('entry').hidden=none;
+  $('empty').hidden=!none;
+  $('printCurrent').disabled=$('printSet').disabled=none;
+  if(none) return;
+  const i=results.indexOf(current);
+  const list=$('wordList');
+  for(const item of list.children) item.removeAttribute('aria-current');
+  const active=list.children[i];
+  active.setAttribute('aria-current','true');
+  const box=list.getBoundingClientRect(), item=active.getBoundingClientRect();
+  if(small.matches){
+    if(item.left<box.left || item.right>box.right) list.scrollLeft+=item.left-box.left-(box.width-item.width)/2;
+  }else{
+    if(item.top<box.top) list.scrollTop+=item.top-box.top;
+    if(item.bottom>box.bottom) list.scrollTop+=item.bottom-box.bottom;
+  }
+  renderEntry($('entry'),current);
+}
+function topOfReader(){
+  if(current&&$('entry').getBoundingClientRect().top<0) window.scrollTo(0,0);
+}
+function selectEntry(e){
+  current=e;
+  show();
+  topOfReader();
+}
+function step(delta){
+  const e=results[results.indexOf(current)+delta];
+  if(e) selectEntry(e);
+}
+function setMode(full){
+  detailed=full;
+  $('detailed').setAttribute('aria-pressed',String(full));
+  $('quick').setAttribute('aria-pressed',String(!full));
+  if(current) selectEntry(current);
+}
+function apply(){
+  const q=fold($('query').value);
+  const [category,domain,tag,date]=fields.map(id=>$(id).value);
+  const filtered=Boolean(category||domain||tag||date);
+  results=entries.filter(e=>
+    (!q||index.get(e).includes(q))&&(!category||e.categories.includes(category))&&
+    (!domain||e.finance?.domains.includes(domain))&&(!tag||e.tags.includes(tag))&&(!date||e.dateAdded===date)
+  ).sort(orderBy[$('order').value]);
+  $('filterToggle').classList.toggle('filtered',filtered);
+  $('summary').hidden=!(q||filtered);
+  $('count').textContent=results.length+' of '+entries.length+' entries';
+  if(!results.includes(current)) current=results[0];
+  renderList();
+  show();
+  topOfReader();
+}
+function reset(includeQuery){
+  for(const id of fields) $(id).value='';
+  if(includeQuery) $('query').value='';
+  apply();
+}
+function expand(id,visible){
+  $(id).hidden=!visible;
+  $(id==='backup'?'exportToggle':'filterToggle').setAttribute('aria-expanded',String(visible));
+}
+$('quick').onclick=()=>setMode(false);
+$('detailed').onclick=()=>setMode(true);
+$('query').oninput=apply;
+for(const id of [...fields,'order']) $(id).onchange=apply;
+$('filterToggle').onclick=()=>expand('filters',$('filters').hidden);
+$('done').onclick=()=>{expand('filters',false);$('filterToggle').focus()};
+$('reset').onclick=()=>reset(false);
+$('clear').onclick=$('clearEmpty').onclick=()=>reset(true);
+$('exportToggle').onclick=()=>expand('backup',$('backup').hidden);
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.menu')||event.target.closest('#backup button')) expand('backup',false);
+});
+document.addEventListener('focusin',event=>{
+  if(!event.target.closest('.menu')) expand('backup',false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing||$('deck').open) return;
+  if(event.key==='Escape'){
+    if(!$('backup').hidden){expand('backup',false);$('exportToggle').focus()}
+    else if(!$('filters').hidden) $('done').click();
+    return;
+  }
+  if(event.target.matches('input,select,textarea')) return;
+  if(event.key==='/'){event.preventDefault();$('query').focus();$('query').select()}
+  if(event.key==='ArrowLeft') step(-1);
+  if(event.key==='ArrowRight') step(1);
+});
+
+// One card per headword, or one per equivalent when recalling from French.
+let cards=[], position=0, shuffle=false;
+function prepareDeck(){
+  const set=$('scope').value==='filtered'?results:[...entries].sort(orderBy[$('order').value]);
+  cards=set.flatMap(e=>$('direction').value==='fr'?e.french.map(f=>({e,f})):[{e}]);
+  if(shuffle){
+    for(let i=cards.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [cards[i],cards[j]]=[cards[j],cards[i]];
+    }
+  }
+  position=0;
+  drawCard();
+}
+function reveal(visible){
+  $('answer').hidden=!visible;
+  $('reveal').textContent=visible?'Hide answer':'Reveal answer';
+  $('reveal').setAttribute('aria-expanded',String(visible));
+}
+function drawCard(){
+  const {e,f}=cards[position];
+  const dir=$('direction').value, zhFirst=dir==='zh', def=e.definitions.join('，');
+  const cue=f?f.term:zhFirst?def:e.headword;
+  $('progress').textContent=(position+1)+' / '+cards.length;
+  $('face').replaceChildren(el('p','prompt',cue,zhFirst?'zh-Hans':dir));
+  if(!zhFirst) $('face').append(el('p','ipa',f?f.ipa:e.ipa));
+  reveal(false);
+  if(f) $('answer').replaceChildren(zh(f.meaning),el('p','translation',e.headword),zh(f.grammar,'note'));
+  else $('answer').replaceChildren(zhFirst?el('p','',e.headword+'  '+e.ipa):zh(def),pair(e.examples[0],e.headword));
+  $('previousCard').disabled=position===0;
+  $('nextCard').disabled=position===cards.length-1;
+}
+$('review').onclick=()=>{
+  const scope=$('scope');
+  scope.options[0].textContent='All entries ('+entries.length+')';
+  scope.options[1].textContent='Filtered ('+results.length+')';
+  scope.options[1].disabled=!results.length;
+  scope.value=results.length&&!$('summary').hidden?'filtered':'all';
+  prepareDeck();
+  $('deck').showModal();
+};
+$('close').onclick=()=>$('deck').close();
+$('scope').onchange=$('direction').onchange=prepareDeck;
+$('shuffle').onclick=()=>{
+  shuffle=!shuffle;
+  $('shuffle').setAttribute('aria-pressed',String(shuffle));
+  prepareDeck();
+};
+$('reveal').onclick=()=>reveal($('answer').hidden);
+$('previousCard').onclick=()=>{position--;drawCard()};
+$('nextCard').onclick=()=>{position++;drawCard()};
+
+// Keep a lossless JSON backup. CSV has readable summary columns plus the full nested fields.
+function download(type,content,mime){
+  const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));
+  const a=el('a');
+  a.href=url;
+  a.download='vocabulary.'+type;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function csvCell(value){
+  let s=value==null?'':typeof value==='object'?JSON.stringify(value):String(value);
+  if(/^\s*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(s)) s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+$('json').onclick=()=>download('json',JSON.stringify(data,null,2)+'\n','application/json');
+$('csv').onclick=()=>{
+  const columns=['id','headword','ipa','pos','definitions','collocations','synonyms','french','financialMeaning','domains','categories','tags','dateAdded','dateUpdated','normalized','register','additional','structures','related','examples','finance','synonymDetails','frenchDetails','frenchExamples','sources','schemaVersion'];
+  const lines=[columns];
+  for(const e of entries){
+    const record={...e,definitions:e.definitions.join('，'),collocations:e.collocations.join(' | '),
+      synonyms:e.synonyms.map(x=>x.word).join(' | '),french:e.french.map(x=>x.term).join(' | '),
+      financialMeaning:e.finance?.meaning,domains:e.finance?.domains.join(' | '),
+      categories:e.categories.join(' | '),tags:e.tags.join(' | '),
+      synonymDetails:e.synonyms,frenchDetails:e.french,schemaVersion:data.schemaVersion};
+    lines.push(columns.map(k=>record[k]));
+  }
+  download('csv','\uFEFF'+lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n','text/csv');
+};
+function printView(all){
+  expand('backup',false);
+  $('paper').replaceChildren();
+  if(all){
+    const pages=results.map(e=>{
+      const n=el('article','reader');
+      renderEntry(n,e,true);
+      return n;
+    });
+    $('paper').replaceChildren(...pages);
+  }
+  window.print();
+}
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+$('printSet').onclick=()=>printView(true);
+$('printCurrent').onclick=()=>printView(false);
+
+function choices(id,values){
+  for(const v of [...new Set(values)].sort((a,b)=>a.localeCompare(b,'en'))) $(id).add(new Option(v,v));
+}
+function init(){
+  data=JSON.parse($('vocabulary-data').textContent);
+  if(data.schemaVersion!=='1.0'||!Array.isArray(data.entries)) throw Error('Unsupported schema');
+  entries=data.entries;
+  const ids=new Set();
+  let latest='';
+  for(const e of entries){
+    const key=norm(e.headword);
+    if(!key||e.normalized!==key||dict.has(key)||ids.has(e.id)) throw Error('Invalid key or duplicate ID/headword');
+    ids.add(e.id);
+    dict.set(key,e);
+    index.set(e,searchText(e));
+    if(e.dateUpdated>latest) latest=e.dateUpdated;
+  }
+  $('total').textContent=entries.length;
+  $('unit').textContent=entries.length===1?'entry':'entries';
+  $('financial').textContent=entries.filter(e=>e.finance).length;
+  $('updated').textContent=latest?dateText(latest):'–';
+  if(latest) $('updated').dateTime=latest;
+  $('review').disabled=!entries.length;
+  choices('domain',entries.flatMap(e=>e.finance?.domains||[]));
+  choices('tag',entries.flatMap(e=>e.tags));
+  apply();
+}
+try{init()}catch(error){
+  console.error(error);
+  $('reading').replaceChildren(el('div','panel empty','Unable to load vocabulary. Check the data format, entry IDs and normalised headwords in the JSON block.'));
+  $('review').disabled=$('exportToggle').disabled=true;
+  $('sidebar').hidden=true;
+}
+</script>
+</body>
+</html>
